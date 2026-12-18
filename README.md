@@ -1,63 +1,38 @@
+# AI Minesweeper
 
-# Minesweeper AI
+Minesweeper with an AI that only makes moves it can prove are safe.
 
-This is a Python implementation of the classic Minesweeper game with an AI assistant to help you play. The game is built using the `pygame` library.
+**Try it:** https://himeshahuja.github.io/ai-minesweeper/
 
-**▶ Play it in your browser:** https://himeshahuja.github.io/ai-minesweeper/ (a web version in [`web/`](web/) with the same AI)
+## What you can do
 
-![Screen Recording 2025-07-14 at 4 52 55 PM](https://github.com/user-attachments/assets/28fe75db-78ba-4445-8045-5a071e4ccc3d)
+- **Play:** click to open a cell, right-click (or long-press) to flag it, click a number whose flags are all placed to clear around it.
+- **AI move** (<kbd>A</kbd>): the AI makes one round of deductions.
+- **Auto-solve** (<kbd>S</kbd>): it keeps going until nothing is certain.
+- **Board size:** seven presets from 10 × 10 with 15 mines to 40 × 40 with 280. <kbd>N</kbd> starts a new game.
 
-## Requirements
+Mines are placed after your first click, never on it or next to it.
 
-Before running the game, ensure you have the following installed:
+## How the AI decides
 
-- Python 3.8 or higher
-- `pygame` library
+It uses two rules, and nothing else, so it never guesses:
 
-## Features
+1. A number with exactly that many hidden neighbours: they are all mines, so flag them.
+2. A number that already touches that many proven mines: every other hidden neighbour is safe, so open it.
 
-- **AI Assistance**: The AI can analyze the board and make moves or flag tiles based on clues.
-- **Dynamic Board**: The board size and number of mines can be customized.
-- **Visual Feedback**: The game provides visual cues for flagged tiles, revealed tiles, and game status.
+When neither rule applies anywhere on the board, it stops and says there's no certain move.
 
-## Project Structure
-```
-AI-Minesweeper/
-├── main.py
-├── game.py
-├── gamestate.py
-├── menu.py
-├── menuitems.py
-├── objects.py
-├── settings.py
-├── Assets/
-│   ├── Tile1.png
-│   └── ...
-├── ...
-```
+## Development
 
-## How to Run
-
-1. Clone the repository.
 ```sh
-git clone https://github.com/himeshahuja/ai-minesweeper
-```
-2. Navigate to the project directory.
-3. Run the game using the following command:
-```bash
-python main.py
+npm install
+npm run dev     # local dev server
+npm test        # game and AI tests
+npm run build   # production build in dist/
 ```
 
-## How to Play
+- `src/game/minesweeper.ts`: the board, the rules and the AI
+- `src/components/Board.tsx`: the grid of cells
+- `src/App.tsx`: the toolbar, clock and keyboard shortcuts
 
-1. **Objective**: The goal is to reveal all tiles that do not contain mines. Flag all the mines to win the game.
-2. **Controls**:
-   - **Left Click**: Reveal a tile.
-   - **Right Click**: Flag or unflag a tile.
-   - **AI Move Button**: Click the "AI MOVE" button to let the AI assist you in making a move.
-   - **Restart**: If the game ends, click the "RESTART" button to start a new game.
-3. **Game Over**:
-   - If you reveal a mine, you lose.
-   - If all non-mine tiles are revealed and all mines are flagged, you win.
-
-*Enjoy playing Minesweeper with AI assistance!*
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages.
