@@ -22,7 +22,7 @@ export default function Board({ game, cellSize, onReveal, onFlag }: Props) {
     if (over && game.mine[i] && !game.flag[i]) {
       cls += ' open mine'; content = <Mine />; label = 'mine';
     } else if (over && game.flag[i] && !game.mine[i]) {
-      cls += ' open'; content = <span style={{ color: 'var(--flag)' }}>×</span>; label = 'wrong flag';
+      cls += ' open'; content = <span className="wrong">×</span>; label = 'wrong flag';
     } else if (game.flag[i]) {
       content = <Flag />; label = 'flagged';
     } else if (game.open[i]) {
@@ -30,7 +30,7 @@ export default function Board({ game, cellSize, onReveal, onFlag }: Props) {
       if (game.count[i]) { cls += ` n${game.count[i]}`; content = game.count[i]; }
       label = game.count[i] ? `${game.count[i]}` : 'empty';
     }
-    if (over && i === game.hit) cls += ' mine';
+    if (over && i === game.hit) cls += ' hit';
 
     cells.push(
       <button

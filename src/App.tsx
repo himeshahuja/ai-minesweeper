@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Minesweeper, PRESETS } from './game/minesweeper';
 import Board from './components/Board';
+import { Button, Paper, Tag } from './design';
 
 // Fit the board to both the width and the height of the window.
 function cellSize(n: number) {
   const byWidth = (Math.min(window.innerWidth, 760) - 56) / n;
-  const byHeight = (window.innerHeight - 300) / n;
+  const byHeight = (window.innerHeight - (window.innerHeight < 820 ? 360 : 470)) / n;
   return Math.max(14, Math.min(42, Math.floor(Math.min(byWidth, byHeight)) - 2));
 }
 
@@ -61,33 +62,43 @@ export default function App() {
 
   const seconds = g.first ? 0 : Math.floor(((g.over ? g.endedAt : now) - g.startedAt) / 1000);
   const status = g.outcome === 'won'
-    ? { text: `Cleared in ${seconds}s.`, kind: 'win' }
+    ? { text: `Cleared in ${seconds}s`, kind: 'win' }
     : g.outcome === 'lost'
       ? { text: 'Boom. New game?', kind: 'lose' }
       : { text: stuck ? 'No certain move from here.' : '', kind: '' };
 
   return (
-    <main>
-      <header>
-        <h1>Minesweeper</h1>
+    <Paper>
+      <header className="head">
+        <p className="label"><span className="label__mark" />Logic puzzle</p>
+        <h1>AI Minesweeper</h1>
         <p className="sub">With an AI that only makes moves it can prove are safe.</p>
       </header>
 
+      <main>
       <div className="toolbar">
-        <select
-          aria-label="Board size"
-          value={preset}
-          onChange={(e) => { const p = +e.target.value; setPreset(p); newGame(p); }}
-        >
-          {PRESETS.map(([n, m], i) => <option key={i} value={i}>{n} × {n} · {m} mines</option>)}
-        </select>
-        <div className="readout" aria-live="polite">
-          <span>Mines <b>{g.mineCount - g.flags}</b></span>
-          <span>Time <b>{seconds}</b></span>
+        <div className="size">
+          <label className="label" htmlFor="size">Board</label>
+          <div className="select">
+            <select
+              id="size"
+              className="field__input"
+              value={preset}
+              onChange={(e) => { const p = +e.target.value; setPreset(p); newGame(p); }}
+            >
+              {PRESETS.map(([n, m], i) => <option key={i} value={i}>{n} × {n} · {m} mines</option>)}
+            </select>
+          </div>
         </div>
-        <button className="primary" onClick={aiStep}>AI move</button>
-        <button aria-pressed={auto} onClick={() => setAuto((a) => !a && !g.over)}>Auto-solve</button>
-        <button onClick={() => newGame()}>New game</button>
+        <dl className="readout" aria-live="polite">
+          <div><dt>Mines</dt><dd>{g.mineCount - g.flags}</dd></div>
+          <div><dt>Time</dt><dd>{seconds}</dd></div>
+        </dl>
+        <div className="actions">
+          <Button onClick={aiStep}>AI move</Button>
+          <Button variant={auto ? 'primary' : 'secondary'} aria-pressed={auto} onClick={() => setAuto((a) => !a && !g.over)}>Auto-solve</Button>
+          <Button variant="secondary" onClick={() => newGame()}>New game</Button>
+        </div>
       </div>
 
       <Board
@@ -102,7 +113,13 @@ export default function App() {
         onFlag={(i) => { g.toggleFlag(i); redraw(); }}
       />
 
-      <p className={`status ${status.kind}`} aria-live="polite">{status.text}</p>
-    </main>
+      <p className="status" aria-live="polite">
+        {status.kind === 'win' ? <Tag variant="final">{status.text}</Tag>
+          : status.kind === 'lose' ? <Tag variant="new">{status.text}</Tag>
+          : status.text}
+      </p>
+      <p className="keys">Keys: <kbd>A</kbd> AI move · <kbd>S</kbd> auto-solve · <kbd>N</kbd> new game. Right-click or long-press to flag.</p>
+      </main>
+    </Paper>
   );
 }

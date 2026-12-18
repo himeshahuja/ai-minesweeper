@@ -159,12 +159,13 @@ Checked against this standard on 2026-12-18.
 
 **Already standard**
 
-- **Name:** `ai-minesweeper` / AI Minesweeper everywhere.
+- **Name:** `ai-minesweeper` / AI Minesweeper everywhere; the page heading said "Minesweeper" and now matches.
 - **Stack and deploy:** React + TypeScript + Vite, Vitest, `deploy.yml`.
+- **Design:** on Cardstock & Forest: a forest header, the board as a card with forest tiles for hidden cells and paper for opened ones, and the mine you hit as the one spark.
+- **Favicon:** `public/favicon.svg`, redrawn to section 3.
+- **Demo GIF:** `docs/demo.gif`, 1200 × 750, 9.5 s, 1.5 MB.
+- **README:** follows the section 5 template.
 
 **To do**
 
-- [ ] **Design:** not yet on Cardstock & Forest. It uses its own palette and system fonts. There is no `src/design/` folder and the app is not wrapped in `<Paper>`.
-- [ ] **Favicon:** `public/favicon.svg` exists; redraw it to section 3.
-- [ ] **Demo GIF:** none. Add `docs/demo.gif`.
-- [ ] **README:** sections are What you can do / How the AI decides / Development. Rename to Usage / Implementation / Development and add the header.
+- Nothing outstanding.
